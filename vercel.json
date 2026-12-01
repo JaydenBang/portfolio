@@ -1,8 +1,10 @@
 {
   "redirects": [
-    { "source": "/commonapp/", "destination": "/commonapp", "permanent": true }
+    { "source": "/commonapp/", "destination": "/commonapp", "permanent": true },
+    { "source": "/horowitz/", "destination": "/horowitz", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/commonapp", "destination": "/index.html" }
+    { "source": "/commonapp", "destination": "/index.html" },
+    { "source": "/horowitz", "destination": "/index.html" }
   ]
 }
