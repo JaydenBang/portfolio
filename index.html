@@ -11,7 +11,7 @@
 <title>Jayden Bang · Build Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Nanum+Pen+Script&family=Outfit:wght@400;600;800&family=Bangers&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,700&family=Nanum+Pen+Script&family=Outfit:wght@400;600;800&family=Bangers&display=swap">
 <style>
 /* Layout: a drafting table. Engineering-grid paper ground; each project is a drafting sheet with a ruled border, a pencil sketch, taped photo slots and a title block. Prompts are pencil margin notes; the eraser hides them. Single light world by choice (paper). */
 :root{
@@ -223,7 +223,7 @@ body.erased .note,body.erased .photo-note{display:none}
 .rb{width:38px;height:38px;border:1.5px solid var(--graphite);background:var(--sheet);font-family:var(--draft);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .rb .ic{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pz a.xref{color:inherit;text-decoration:none;font-weight:600}
-.pz a.xref::after{content:" ↓";color:var(--pz-accent,#EB5239);font-weight:400}
+.pz a.xref::after{content:" →";color:var(--pz-accent,#EB5239);font-weight:400}
 .pz a.xref:hover{color:var(--pz-accent,#EB5239)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 .rb:hover{background:var(--graphite);color:var(--sheet)}
@@ -523,8 +523,132 @@ body.erased details.w,body.erased .hello{display:none}
   .sheet,.sheet:nth-of-type(odd),.sheet:nth-of-type(even){transform:none}
   .hero-photo{width:calc(100% - 48px)}
 }
+/* ---- pages: one sheet at a time, turned like a pad of graph paper ---- */
+html{scrollbar-gutter:stable}
+body{isolation:isolate;min-height:100vh}
+#plot{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.strip{position:sticky;top:0;z-index:20;background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax -2px)}
+.strip .home{text-decoration:none}.strip .home:hover,.strip nav a[aria-current]{color:var(--red)}
+.js .page:not(.on):not(.leaf){display:none}
+.page{outline:0}
+.page [id]{scroll-margin-top:84px}
+.page > .sheet,.page > .notebook{margin-block:32px 40px}
+.page > .setcover{margin-block:40px 8px}
+.page > .off{margin-block:40px}
+.page .entry.feature{padding-bottom:0;border-bottom:0}
+.page .notebook .entry:not(:has(.side)){grid-template-columns:minmax(0,62ch)}
+.leaf{position:fixed;left:0;right:0;top:var(--strip,60px);bottom:0;overflow:hidden;padding-inline:18px;z-index:12;
+  background-color:var(--paper);background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;
+  transform-origin:0 50%;backface-visibility:hidden;will-change:transform;pointer-events:none}
+.leaf.under{z-index:11}
+.leaf.turn{box-shadow:12px 0 40px -8px rgba(30,40,30,.45)}
+.leaf.turn::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,41,44,0) 40%,rgba(38,41,44,.28));opacity:var(--shade,0)}
+.leaf > *{max-width:1040px;margin-inline:auto!important}
+@media print{.js .page:not(.on){display:block}.pager,.snd,#plot{display:none}}
+
+/* landing: section buttons */
+.hero{padding-block:22px 40px;gap:10px}
+.hero h1{font-size:clamp(64px,10.5vw,132px)}
+@media (min-width:641px){.me-car{flex-basis:250px;width:250px}}
+.hero-l{min-width:0}
+.iam{margin:18px 0 0;max-width:34em;font-size:clamp(19px,2vw,22px);line-height:1.5}
+.who{font-style:italic;font-weight:700;color:var(--graphite);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-skip-ink:none;cursor:pointer;transition:color .15s,background .15s}
+.who.w1{text-decoration-color:#7FB2E5}.who.w2{text-decoration-color:#E3B93B}.who.w3{text-decoration-color:#8CC08A}
+.who::after{content:"↗";font-style:normal;font-weight:400;font-size:.6em;vertical-align:.5em;margin-left:2px;color:var(--lead);display:inline-block;text-decoration:none}
+.who:hover{background:#FFF3C4}
+.quest{display:block;margin-top:4px;font-family:var(--hand);font-size:clamp(32px,4vw,44px);line-height:1.05;color:var(--red)}
+.quest a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2.5px;text-underline-offset:5px}
+.soc{display:flex;gap:10px;margin-top:14px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;margin-left:-5px;text-decoration:none;transition:transform .16s}
+.soc a + a{margin-left:0}.soc img{width:34px;height:34px;object-fit:contain;display:block}
+@media (hover:hover){.soc a:hover{transform:translateY(-3px) rotate(-4deg)}}
+/* photo sets and things that play on hover */
+.lbx .lb-nav{display:flex;align-items:center;gap:14px}.lbx .vcount{color:#E9EFE6;min-width:60px;text-align:center}
+.pc-img{position:relative}.pc-img video,.pc-img iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;pointer-events:none}
+.pc-img iframe{width:120%;left:-10%}
+.pc-icon[src*=bandaid]{width:50px;object-fit:contain;border-radius:0}
+.pcards li{position:relative}
+.org.un{height:92px;max-width:none}
+/* same size as the QuizBowl photos; click to expand */
+#weareone .photo.has,.mun-ph .photo.has{flex:0 1 202px;max-width:202px}#weareone .photo.has img,.mun-ph .photo.has img{height:auto}
+.photo.has.vid.tall{max-width:300px;justify-self:center}.photo.has.vid.tall video{aspect-ratio:4/5}
+.photos.mun-ph{margin-bottom:22px;flex-wrap:nowrap}
+.hero .hero-photo{width:min(680px,calc(100% - 64px));margin:4px auto 0}
+.hero .hero-photo .cap{margin-top:2px;text-align:left}
+.hero .pencil-note{margin:-34px auto 0;width:min(680px,calc(100% - 64px));justify-content:flex-end;pointer-events:none}
+.tab.t-set-b ul{columns:2;column-gap:16px}
+.tab li{break-inside:avoid}
+.tab li a:has(.ti){display:inline-flex;align-items:center;line-height:1.15}.ti{flex:none;width:24px;height:20px;object-fit:contain;margin-right:7px}
+.ti.px{width:24px;height:24px;border-radius:0;image-rendering:pixelated;vertical-align:-6px}.ti.logo{width:24px;height:24px;border-radius:0;vertical-align:-6px}
+.pc-icon.px{width:32px;height:32px;border-radius:0;image-rendering:pixelated}.pc-icon.logo{width:34px;height:34px;border-radius:0;object-fit:contain}
+.ti.wide{width:30px;background:#F9DE77;padding:1px 2px}
+
+.tabs{display:grid;grid-template-columns:1fr 1.75fr 1.05fr;gap:12px;margin-top:10px;align-items:stretch}
+.tab{position:relative;background:var(--sheet);border:1.5px solid var(--graphite);padding:10px 12px 12px;min-width:0;box-shadow:0 6px 0 -3px var(--grid-major);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.tab-h{display:grid;gap:6px;text-decoration:none}
+.tab-h::after{content:"";position:absolute;inset:0}
+.tab-l{font-family:var(--draft);font-weight:700;font-size:56px;line-height:.85;color:var(--red)}
+.tab-t{font-family:var(--draft);font-weight:700;text-transform:uppercase;font-size:21px;line-height:1}
+.tab ul{list-style:none;margin:8px 0 0;padding:0}
+.tab li a{position:relative;z-index:1;display:inline-block;font-size:15px;line-height:1.3;padding:2px 0;text-decoration:none;color:var(--lead)}
+.tab li a:hover{color:var(--red);text-decoration:underline}
+.tab:has(.tab-h:focus-visible){outline:2px dashed var(--red);outline-offset:4px}.tab-h:focus-visible{outline:0}
+@media (hover:hover){.tab:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 14px 0 -6px var(--grid-major)}.tab:hover .tab-t{color:var(--red)}}
+
+/* section page: what's inside, at a glance */
+.pcards{list-style:none;margin:28px 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.pcards li{display:grid}
+.pcard{display:flex;flex-direction:column;gap:4px;background:var(--sheet);border:1.5px solid var(--graphite);padding:10px 12px 14px;text-decoration:none;box-shadow:0 6px 0 -3px var(--grid-major);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.pc-img{display:block;aspect-ratio:16/10;overflow:hidden;margin-bottom:8px;background:#EEF0EA}
+.pc-img img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-type{display:grid;place-items:center;text-align:center;padding:12px;font-family:var(--draft);font-weight:700;font-size:34px;line-height:1;text-transform:uppercase;color:var(--red)}
+.pcard b{font-family:var(--draft);font-weight:700;text-transform:uppercase;font-size:30px;line-height:.95}
+.pc-line{font-size:15.5px;line-height:1.4}
+.pc-stat{margin-top:auto;padding-top:8px;font-family:var(--draft);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;color:var(--red)}
+.pc-type ~ .pc-stat{display:none}
+.pc-ba,.pc-ba .pc-img{background:#F9DE77}.pc-ba .pc-type{color:var(--graphite);font-size:48px}
+.pc-pz{background:#171717;color:#F9F9F9}.pc-pz .lbl{color:#A4A4A6}.pc-pz .pc-stat{color:#EB5239}
+@media (hover:hover){.pcard:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 14px 0 -6px var(--grid-major)}}
+
+.pc-logo{position:relative}.pc-img.pc-logo img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain}
+.pc-icon{width:30px;height:30px;border-radius:8px;vertical-align:-5px;margin-right:8px}
+.pc-ba .pc-stat{color:var(--graphite)}
+.titleblock.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* logos */
+.org{display:block;height:34px;width:auto;max-width:150px;object-fit:contain}
+.addenda .org{float:right;height:24px;margin:0 0 6px 12px}.addenda .org.ucsb{height:13px;max-width:none;margin-top:4px}
+.gsa-head{align-items:center}.gsa-head .org{height:44px;margin-left:auto;order:3}.gsa-head .yr{order:2}
+.orgs{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap}.orgs img{display:block;height:36px;width:auto;max-width:100%;mix-blend-mode:multiply}
+.h-logo{display:inline-block;height:.78em;width:auto;vertical-align:-.08em;margin-left:.1em;transform:rotate(-4deg)}
+.org.solo{height:58px;justify-self:center}
+.withlogo{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.withlogo .org{height:84px}
+
+@media (min-width:700px){.pcards:not(:has(li:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* pager */
+.pager{position:fixed;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:21;display:flex;align-items:stretch;background:var(--sheet);border:1.5px solid var(--graphite);box-shadow:0 8px 20px -12px rgba(0,0,0,.4)}
+.pager .rb{border:0;width:46px;height:44px}
+.pager .rb:hover{transform:none}
+.pgr-c{display:grid;place-content:center;justify-items:center;min-width:170px;padding:2px 12px;border-inline:1.5px solid var(--graphite);text-decoration:none;font-family:var(--draft);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:15px;line-height:1.15;white-space:nowrap}
+.pgr-n{font-weight:600;font-size:12px;letter-spacing:.12em;color:var(--lead)}
+@media (max-width:900px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab.t-fun{grid-column:1/-1}.tab.t-fun ul{columns:2}}
+@media (max-width:640px){
+  .strip{padding-block:10px;gap:6px;flex-wrap:nowrap}
+  .strip .home{white-space:nowrap;max-width:48px;overflow:hidden}
+  .strip nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none;padding-block:4px}
+  .strip nav a{white-space:nowrap}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));order:4;margin-top:10px}
+  .hero-top{display:contents}.hero-photo{order:1}.hero .hero-photo,.hero .pencil-note{width:calc(100% - 48px)}.pencil-note{order:2}.me-car{order:5;justify-self:center;margin-top:30px}
+  .hero .hero-photo .cap,.hero .pencil-note .hand{font-size:19px}.hero .pencil-note{margin-top:-30px;gap:10px}
+  .tab.t-set-b ul{columns:1}.addenda .org.ucsb{height:11px}
+  .pager{left:16px;translate:none}
+  .pgr-c{min-width:0;width:min(150px,38vw)}
+  .pgr-c > span:first-child{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .pager:not([hidden]) ~ .snd{height:47px}
+  .pager:not([hidden]) ~ .snd #sndT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.crumb.fall{animation:none}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -548,16 +672,20 @@ body.erased details.w,body.erased .hello{display:none}
     <text class="b-txt" x="200" y="172" text-anchor="middle">BANG!</text>
   </svg>
 </div>
+<canvas id="plot" aria-hidden="true"></canvas>
 <div class="wrap">
 
   <div class="strip">
-    <span class="lbl">J. Bang · Drawing set · Rev. 2026</span>
-    <nav aria-label="Sets"><a href="#set-a">A · Research &amp; software</a><a href="#set-b">B · Organizations</a><a href="#set-c">C · Service</a><a href="#set-d">D · QuizBowl</a><a href="#set-e">E · Model UN</a><a href="#me">Also me</a><a href="#refs">Refs</a></nav>
+    <a class="lbl home" href="#cover">J. Bang · Drawing set · Rev. 2026</a>
+    <nav aria-label="Sets"><a href="#set-a">A · Research &amp; software</a><a href="#set-b">B · Service</a><a href="#fun">C · Fun school stuff!</a></nav>
   </div>
 
+  <main id="book">
+  <section class="page on" data-page="cover" data-top="cover" data-code="" data-name="Cover">
   <header class="hero">
     <span class="lbl">Korea International School · Pangyo · Class of 2027</span>
-    <div class="hero-top"><h1>Jayden<br>Bang <span class="ko">— what I've built, in pencil</span></h1>
+    <div class="hero-top"><div class="hero-l"><h1>Jayden<br>Bang <span class="ko">— what I've built, in pencil</span></h1><p class="iam">Hi, I'm Jayden Bang, a <a class="who w1" role="button" aria-haspopup="dialog" href="#cover" data-set="neuro">neuroscience researcher</a>, <a class="who w2" role="button" aria-haspopup="dialog" href="#cover" data-set="build">builder</a>, and <a class="who w3" role="button" aria-haspopup="dialog" href="#cover" data-set="care">dementia advocate and volunteer</a> <span class="quest">on a quest to <a href="#memento">preserve memories</a>.</span></p>
+    <div class="soc"><a href="mailto:jayden3bang@gmail.com" aria-label="Email jayden3bang@gmail.com" title="Email jayden3bang@gmail.com"><img src="logos/gmail.svg" alt="" width="34" height="34"></a><a href="https://www.linkedin.com/in/jayden-bang-402103234/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><img src="logos/linkedin.svg" alt="" width="34" height="34"></a><a href="https://www.instagram.com/jaydenbang3/" aria-label="Instagram @jaydenbang3" title="Instagram @jaydenbang3" target="_blank" rel="noopener"><img src="logos/instagram.svg" alt="" width="34" height="34"></a></div></div>
     <div class="me-car" id="meCar" role="region" aria-roledescription="carousel" aria-label="Photos of me">
       <div class="me-frame"><figure class="me-slide on" aria-hidden="false"><img src="me/me-1.jpg" alt="Jayden in front of Gwanghwamun gate at night" width="880" height="1100" ><figcaption>Gyeongbokgung, Seoul</figcaption></figure><figure class="me-slide" aria-hidden="true"><img src="me/me-2.jpg" alt="Jayden next to a hand-drawn peach price sticker poll" width="880" height="1100" loading="lazy" ><figcaption>Street poll: what do our peaches cost?</figcaption></figure><figure class="me-slide" aria-hidden="true"><img src="me/me-3.jpg" alt="Jayden talking with a resident at Hyomin Dementia Home" width="880" height="1100" loading="lazy" ><figcaption>At Hyomin Dementia Home</figcaption></figure><figure class="me-slide" aria-hidden="true"><img src="me/me-4.jpg" alt="Jayden sitting with residents at Hyomin Dementia Home" width="880" height="1100" loading="lazy" ><figcaption>At Hyomin Dementia Home</figcaption></figure><figure class="me-slide" aria-hidden="true"><img src="me/me-5.jpg" alt="Jayden making onigiri for homeless outreach" width="880" height="1100" loading="lazy" ><figcaption>Making onigiri for Seoul Station</figcaption></figure><figure class="me-slide" aria-hidden="true"><img src="me/me-6.jpg" alt="Jayden at a QuizBowl table with teammates" width="880" height="1100" loading="lazy" ><figcaption>QuizBowl, mid-round</figcaption></figure><figure class="me-slide" aria-hidden="true"><img src="me/me-7.jpg" alt="Jayden at a QuizBowl tournament" width="880" height="1100" loading="lazy" ><figcaption>QuizBowl, listening for the buzz</figcaption></figure></div>
       <div class="me-nav"><button type="button" class="rb me-prev" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="vcount me-count">1 / 7</span><button type="button" class="rb me-next" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -577,14 +705,32 @@ body.erased details.w,body.erased .hello{display:none}
       <span class="hand" id="clicks">↑ click the pencil</span>
     </div>
 
-    <div class="hello"><p class="roles">Researcher <span>/</span> Builder <span>/</span> Volunteer</p><p class="motto">On a quest to preserve memories.</p></div>
+    <nav class="tabs" aria-label="Sections">
+      <div class="tab t-set-a"><a class="tab-h" href="#set-a"><span class="tab-l" aria-hidden="true">A</span><span class="tab-t">Research &amp; software</span></a><ul><li><a href="#radiomics"><img class="ti px" src="icons/brain.svg" alt="">Radiomics</a></li><li><a href="#memento"><img class="ti px" src="icons/book.svg" alt="">Memento</a></li><li><a href="#sonus"><img class="ti px" src="icons/speaker.svg" alt="">SONUS</a></li><li><a href="#puzzly"><img class="ti" src="puzzly-icon.png" alt="">Puzzly</a></li></ul></div>
+      <div class="tab t-set-b"><a class="tab-h" href="#set-b"><span class="tab-l" aria-hidden="true">B</span><span class="tab-t">Service</span></a><ul><li><a href="#bandaid"><img class="ti wide" src="logos/bandaid.png" alt="">BandAid</a></li><li><a href="#cheongbaji"><img class="ti px" src="icons/jeans.svg" alt="">청바지</a></li><li><a href="#summit"><img class="ti px" src="icons/mountain.svg" alt="">Service Summit</a></li><li><a href="#warmth"><img class="ti px" src="icons/onigiri.svg" alt="">Share the Warmth</a></li><li><a href="#ecogreen"><img class="ti px" src="icons/leaf.svg" alt="">EcoGreen</a></li><li><a href="#weareone"><img class="ti px" src="icons/pencil.svg" alt="">We Are One</a></li><li><a href="#hyomin"><img class="ti px" src="icons/house.svg" alt="">Hyomin Dementia Home</a></li></ul></div>
+      <div class="tab t-fun"><a class="tab-h" href="#fun"><span class="tab-l" aria-hidden="true">C</span><span class="tab-t">Fun school stuff!</span></a><ul><li><a href="#quizbowl"><img class="ti px" src="icons/buzzer.svg" alt="">QuizBowl</a></li><li><a href="#mun"><img class="ti logo" src="logos/un.svg" alt="">Model UN</a></li><li><a href="#track"><img class="ti px" src="icons/hurdle.svg" alt="">Track &amp; field</a></li><li><a href="#phoenix"><img class="ti logo" src="logos/kis.png" alt="">Phoenix Ambassador</a></li></ul></div>
+    </nav>
   </header>
+  </section>
 
+  <section class="page" data-page="set-a" data-top="set-a" data-code="A" data-name="Research &amp; software">
   <section class="setcover" id="set-a">
     <span class="letter">A</span>
-    <div><span class="lbl">Set A · 4 sheets</span><h2>Research &amp; software</h2>
-      <div class="contents"><a href="#radiomics">A-01 Radiomics</a><a href="#memento">A-02 Memento</a><a href="#sonus">A-03 SONUS</a><a href="#puzzly">A-04 Puzzly</a></div></div>
+    <div><span class="lbl">Set A · 4 sheets</span><h2>Research &amp; software</h2></div>
   </section>
+    <ul class="pcards">
+      <li><a class="pcard" href="#radiomics"><span class="pc-img"><img src="photos/gsa-poster.jpg" alt="" loading="lazy"></span><span class="lbl">A-01</span><b><img class="pc-icon px" src="icons/brain.svg" alt="" width="32" height="32">Radiomics</b><span class="pc-line">Ensemble Machine Learning and SHAP-Based Analysis of Hippocampal MRI Radiomics for Classification of Cognitive Impairment.</span><span class="pc-stat">KSEF Silver · 2025</span></a></li>
+      <li><a class="pcard" href="#memento"><span class="pc-img"><img src="memento/hyomin.jpg?v=3" alt="" loading="lazy"></span><span class="lbl">A-02</span><b><img class="pc-icon px" src="icons/book.svg" alt="" width="32" height="32">Memento</b><span class="pc-line">Longitudinal speech-based monitoring for Alzheimer's disease.</span><span class="pc-stat">Research · in progress</span></a></li>
+      <li><a class="pcard" href="#sonus"><span class="pc-img"><img src="photos/sonus-ksef.jpg" alt="" loading="lazy"></span><span class="lbl">A-03</span><b><img class="pc-icon px" src="icons/speaker.svg" alt="" width="32" height="32">SONUS</b><span class="pc-line">AI assistive technology to help the visually impaired access the internet.</span><span class="pc-stat">KSEF Bronze · 2024</span></a></li>
+      <li><a class="pcard pc-pz" href="#puzzly"><span class="pc-img"><img src="puzzly/promo.jpg" alt="" loading="lazy"></span><span class="lbl">A-04</span><b><img class="pc-icon" src="puzzly-icon.png" alt="" width="32" height="32">Puzzly</b><span class="pc-line">A social to-do app where finishing your day's tasks earns you a jigsaw piece.</span><span class="pc-stat">Live · joinpuzzly.app</span></a></li>
+    </ul>
+  <div class="addenda" aria-label="Research addenda">
+    <div><img class="org" src="logos/ucla.svg" alt="UCLA logo"><span class="lbl">UCLA Global Medical Brigades</span><p>Global Champion: crisis response strategy for a simulated outbreak; top team of 550+ participants, 25+ countries.</p><span class="yr">2025</span></div>
+    <div><img class="org ucsb" src="logos/ucsb.svg" alt="UC Santa Barbara logo"><span class="lbl"><i>wah-1</i> in <i>C. elegans</i></span><p>Bioinformatics on <i>wah-1</i> expression and Parkinson's-associated orthologs, with Python, R and DESeq2.</p></div>
+  </div>
+  </section>
+
+  <section class="page" data-page="radiomics" data-top="radiomics" data-code="A-01" data-name="Radiomics">
   <!-- 01 RADIOMICS -->
   <article class="sheet" id="radiomics">
     <div class="frame">
@@ -634,6 +780,7 @@ body.erased details.w,body.erased .hello{display:none}
             <li><a href="https://nhsjs.com/2026/ensemble-machine-learning-and-shap-based-analysis-of-hippocampal-mri-radiomics-for-classification-of-cognitive-impairment/" target="_blank" rel="noopener">Published in the National High School Journal of Science (NHSJS), November 2026</a></li>
             <li>Abstract in press, Innovation in Aging (GSA 2026)</li>
           </ul>
+          <div class="orgs"><a href="https://nhsjs.com/2026/ensemble-machine-learning-and-shap-based-analysis-of-hippocampal-mri-radiomics-for-classification-of-cognitive-impairment/" target="_blank" rel="noopener"><img src="logos/nhsjs.png" alt="National High School Journal of Science logo"></a><img src="logos/adni.png" alt="Alzheimer's Disease Neuroimaging Initiative logo"></div>
           <details class="w"><summary><h3>What I built</h3></summary><div class="w-body"><p class="say">Rather than focusing on the more popular amyloid-β cascade theory, I turned to tau protein, which more closely tracks cognitive decline. Using MRIs from the ADNI database, I coded ensemble ML on hippocampal radiomics (135 subjects) to classify Alzheimer's and normal cognition.</p></div></details>
           <details class="w"><summary><h3>What was hard</h3></summary><div class="w-body"><p class="say">I first coded models to predict tau's presence from MRIs, aiming to detect decline faster and non-invasively. Achieving a peak of 0.78 AUC, my correlation was far too low.</p></div></details>
           <details class="w"><summary><h3>What I learned</h3></summary><div class="w-body"><p class="say">I narrowed in on more established science: the hippocampus, which often reveals Alzheimer's before symptoms. I also learned the value of mentorship; mentors kept me from falling into scientific pits.</p></div></details>
@@ -648,7 +795,7 @@ body.erased details.w,body.erased .hello{display:none}
     </div>
   </article>
   <section class="gsa" id="gsa" aria-label="GSA 2026 poster">
-    <div class="gsa-head"><span class="lbl">GSA poster</span><span class="yr">2026</span></div>
+    <div class="gsa-head"><span class="lbl">GSA poster</span><span class="yr">2026</span><img class="org" src="logos/gsa.png" alt="Gerontological Society of America logo"></div>
     <p>Presented at the GSA 2026 Annual Scientific Meeting, as a Gerontological Society of America student researcher.</p>
     <div class="gsa-grid">
       <figure class="photo has"><img src="photos/gsa-poster.jpg" alt="Jayden's GSA 2026 poster: Ensemble Machine Learning and SHAP-Based Analysis of Hippocampal MRI Radiomics for Classification of Cognitive Impairment" width="2400" height="1350" loading="lazy"><figcaption>Poster · GSA 2026</figcaption></figure>
@@ -656,6 +803,9 @@ body.erased details.w,body.erased .hello{display:none}
       <figure class="photo has"><img src="photos/gsa-welcome.jpg" alt="Jayden holding his badge in front of the Welcome GSA 2026 sign" width="1200" height="1600" loading="lazy"><figcaption>National Harbor, MD</figcaption></figure>
     </div>
   </section>
+  </section>
+
+  <section class="page" data-page="memento" data-top="memento" data-code="A-02" data-name="Memento">
   <!-- 03 MEMENTO -->
   <article class="sheet" id="memento">
     <div class="frame">
@@ -702,6 +852,9 @@ body.erased details.w,body.erased .hello{display:none}
     </div>
   </article>
   <!-- 04 SONUS -->
+  </section>
+
+  <section class="page" data-page="sonus" data-top="sonus" data-code="A-03" data-name="SONUS">
   <article class="sheet" id="sonus">
     <div class="frame">
       <div class="sheet-head">
@@ -751,6 +904,9 @@ body.erased details.w,body.erased .hello{display:none}
     </div>
   </article>
   <!-- PUZZLY -->
+  </section>
+
+  <section class="page" data-page="puzzly" data-top="puzzly" data-code="A-04" data-name="Puzzly">
   <article class="sheet pz compact" id="puzzly">
     <div class="frame">
       <div class="sheet-head">
@@ -790,21 +946,31 @@ body.erased details.w,body.erased .hello{display:none}
       </div>
     </div>
   </article>
-  <div class="addenda" aria-label="Research addenda">
-    <div><span class="lbl">UCLA Global Medical Brigades</span><p>Global Champion: crisis response strategy for a simulated outbreak; top team of 550+ participants, 25+ countries.</p><span class="yr">2025</span></div>
-    <div><span class="lbl"><i>wah-1</i> in <i>C. elegans</i></span><p>Bioinformatics on <i>wah-1</i> expression and Parkinson's-associated orthologs, with Python, R and DESeq2.</p></div>
-  </div>
+  </section>
+
+  <section class="page" data-page="set-b" data-top="set-b" data-code="B" data-name="Service">
   <section class="setcover" id="set-b">
     <span class="letter">B</span>
-    <div><span class="lbl">Set B · 2 sheets</span><h2>Organizations</h2>
-      <div class="contents"><a href="#bandaid">B-01 BandAid</a><a href="#cheongbaji">B-02 청바지</a></div></div>
+    <div><span class="lbl">Set B · field notes</span><h2>Service</h2></div>
   </section>
+    <ul class="pcards">
+      <li><a class="pcard pc-ba" href="#bandaid"><span class="pc-img" data-yt="DELR82UPx8c"><img src="photos/bandaid-group.jpg" alt="" loading="lazy"></span><span class="lbl">B-01</span><b><img class="pc-icon" src="logos/bandaid.png" alt="" width="32" height="32">BandAid</b><span class="pc-line">A global virtual orchestra promoting diversity and musicianship.</span><span class="pc-stat">10M+ views</span></a></li>
+      <li><a class="pcard" href="#cheongbaji"><span class="pc-img"><img src="photos/cheongbaji-award.jpg" alt="" loading="lazy"></span><span class="lbl">B-02</span><b><img class="pc-icon px" src="icons/jeans.svg" alt="" width="32" height="32">청바지</b><span class="pc-line">A team of 7 proposing solutions for teens and youth in South Korea.</span><span class="pc-stat">Most Innovative ×3</span></a></li>
+      <li><a class="pcard" href="#summit"><span class="pc-img"><img src="photos/summit-stage.jpg" alt="" loading="lazy"></span><span class="lbl">B-03</span><b><img class="pc-icon px" src="icons/mountain.svg" alt="" width="32" height="32">Service Summit</b><span class="pc-line">Pinnacle Summiteer · KIS Service Team</span><span class="pc-stat">200 attended</span></a></li>
+      <li><a class="pcard" href="#warmth"><span class="pc-img"><img src="photos/warmth-shelter.jpg" alt="" loading="lazy"></span><span class="lbl">B-04</span><b><img class="pc-icon px" src="icons/onigiri.svg" alt="" width="32" height="32">Share the Warmth</b><span class="pc-line">Co-Leader · Seoul Station</span><span class="pc-stat">$3,000 raised</span></a></li>
+      <li><a class="pcard" href="#ecogreen"><span class="pc-img"><img src="photos/ecogreen-book.jpg" alt="" loading="lazy" style="object-position:50% 20%"></span><span class="lbl">B-05</span><b><img class="pc-icon px" src="icons/leaf.svg" alt="" width="32" height="32">EcoGreen</b><span class="pc-line">Club Officer · children's book series</span><span class="pc-stat">210 copies</span></a></li>
+      <li><a class="pcard" href="#weareone"><span class="pc-img"><img src="photos/weareone.jpg" alt="" loading="lazy"></span><span class="lbl">B-06</span><b><img class="pc-icon px" src="icons/pencil.svg" alt="" width="32" height="32">We Are One</b><span class="pc-line">Tutor · Dongducheon</span><span class="pc-stat">Minister's Award · 2025</span></a></li>
+      <li><a class="pcard" href="#hyomin"><span class="pc-img"><img src="me/me-3.jpg" alt="" loading="lazy" style="object-position:50% 30%"></span><span class="lbl">B-07</span><b><img class="pc-icon px" src="icons/house.svg" alt="" width="32" height="32">Hyomin Dementia Home</b><span class="pc-line">Volunteer · senior home</span><span class="pc-stat">2025 – present</span></a></li>
+    </ul>
+  </section>
+
+  <section class="page" data-page="bandaid" data-top="bandaid" data-code="B-01" data-name="BandAid">
   <!-- 02 BANDAID -->
   <article class="sheet" id="bandaid">
     <div class="frame">
       <div class="sheet-head">
         <div>
-          <h2>BandAid</h2>
+          <h2>BandAid <img class="h-logo" src="logos/bandaid.png" alt="BandAid logo: a bandage with a music note"></h2>
           <p class="tagline">A global virtual orchestra promoting diversity and musicianship.</p>
         </div>
         <span class="stamp">10M+ views</span>
@@ -849,6 +1015,9 @@ body.erased details.w,body.erased .hello{display:none}
     </div>
   </article>
   <!-- 05 CHEONGBAJI -->
+  </section>
+
+  <section class="page" data-page="cheongbaji" data-top="cheongbaji" data-code="B-02" data-name="청바지">
   <article class="sheet" id="cheongbaji">
     <div class="frame">
       <div class="sheet-head">
@@ -901,16 +1070,12 @@ body.erased details.w,body.erased .hello{display:none}
       </div>
     </div>
   </article>
-  <section class="setcover" id="set-c">
-    <span class="letter">C</span>
-    <div><span class="lbl">Set C · field notes</span><h2>Service</h2>
-      <div class="contents"><a href="#summit">Service Summit</a><a href="#warmth">Share the Warmth</a><a href="#ecogreen">EcoGreen</a><a href="#weareone">We Are One</a><a href="#hyomin">Hyomin Dementia Home</a></div></div>
   </section>
 
+  <section class="page" data-page="summit" data-top="summit" data-code="B-03" data-name="Service Summit">
   <div class="notebook">
     <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="entries">
-
       <article class="entry feature" id="summit">
         <div class="body">
           <div><span class="date">2025</span><h3>2025 Service Summit</h3><span class="role">Pinnacle Summiteer · KIS Service Team</span></div>
@@ -927,7 +1092,14 @@ body.erased details.w,body.erased .hello{display:none}
           <div class="photos"><figure class="photo has"><img src="photos/summit-stage.jpg" alt="Hosts on stage under a Welcome to the Summit slide at KIS" loading="lazy"><figcaption>Opening the Summit at KIS</figcaption></figure></div>
         </div>
       </article>
+    </div>
+  </div>
+  </section>
 
+  <section class="page" data-page="warmth" data-top="warmth" data-code="B-04" data-name="Share the Warmth">
+  <div class="notebook">
+    <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="entries">
       <article class="entry feature" id="warmth">
         <div class="body">
           <div><span class="date">2026 – present</span><h3>Share the Warmth</h3><span class="role">Co-Leader · Seoul Station</span></div>
@@ -951,7 +1123,14 @@ body.erased details.w,body.erased .hello{display:none}
           <div class="photos"><figure class="photo has"><img src="photos/warmth-shelter.jpg" alt="Fire-damaged kitchen of the homeless shelter near Seoul Station" loading="lazy"><figcaption>The shelter kitchen after the fire</figcaption></figure></div>
         </div>
       </article>
+    </div>
+  </div>
+  </section>
 
+  <section class="page" data-page="ecogreen" data-top="ecogreen" data-code="B-05" data-name="EcoGreen">
+  <div class="notebook">
+    <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="entries">
       <article class="entry feature" id="ecogreen">
         <div class="body">
           <div><span class="date">2023 – present</span><h3>EcoGreen School</h3><span class="role">Club Officer · children's book series</span></div>
@@ -973,9 +1152,15 @@ body.erased details.w,body.erased .hello{display:none}
           <div class="photos"><figure class="photo has"><img src="photos/ecogreen-book.jpg" alt="Cover of The Adventures of Philbert the Phoenix" loading="lazy"><figcaption><i>The Adventures of Philbert the Phoenix</i></figcaption></figure></div>
         </div>
       </article>
+    </div>
+  </div>
+  </section>
 
-      <div class="pair">
-        <article class="entry" id="weareone">
+  <section class="page" data-page="weareone" data-top="weareone" data-code="B-06" data-name="We Are One">
+  <div class="notebook">
+    <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="entries">
+      <article class="entry" id="weareone">
           <div class="body">
             <div><span class="date">2025 – present</span><h3>We Are One</h3><span class="role">Tutor · Dongducheon</span></div>
             <div class="big"><div><b>Minister's</b><span>Award · 2025</span></div></div>
@@ -985,9 +1170,17 @@ body.erased details.w,body.erased .hello{display:none}
               <li>Minister's Award (Ministry of Gender Equality and Family), Gyeonggi-do Youth Volunteer Competition</li>
             </ul>
           </div>
+        <div class="side"><div class="photos"><figure class="photo has"><img src="photos/weareone.jpg" alt="Jayden giving a thumbs up next to a student, whose face is pixelated" width="1600" height="901" loading="lazy"><figcaption>With one of my students</figcaption></figure></div></div>
         </article>
+    </div>
+  </div>
+  </section>
 
-        <article class="entry" id="hyomin">
+  <section class="page" data-page="hyomin" data-top="hyomin" data-code="B-07" data-name="Hyomin Dementia Home">
+  <div class="notebook">
+    <div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="entries">
+      <article class="entry" id="hyomin">
           <div class="body">
             <div><span class="date">2025 – present</span><h3>Hyomin Dementia Home</h3><span class="role">Volunteer · senior home</span></div>
             <ul class="facts">
@@ -997,21 +1190,29 @@ body.erased details.w,body.erased .hello{display:none}
             <details class="w solo"><summary><h3>Read more</h3></summary><div class="w-body"><p class="say">The residents know me as the kid who mops, spoons out porridge and can't hold a beat. A grandpa can't remember my name, but tells me to be safe five times a visit; his son, whom he says I resemble, died at six in a traffic incident. His repetition is no longer a symptom I wish to study, but a reminder of why my work matters.</p></div></details>
           </div>
         </article>
-      </div>
-
     </div>
   </div>
-  <section class="setcover" id="set-d">
-    <span class="letter">D</span>
-    <div><span class="lbl">Set D · 2020 – present</span><h2>QuizBowl</h2>
-      <div class="contents"><a href="#quizbowl">D-01 NAQT · KIS Varsity</a></div></div>
   </section>
 
+  <section class="page" data-page="fun" data-top="fun" data-code="C" data-name="Fun school stuff!">
+  <section class="setcover" id="fun">
+    <span class="letter">C</span>
+    <div><span class="lbl">Set C · 4 sheets</span><h2>Fun school stuff!</h2></div>
+  </section>
+    <ul class="pcards">
+      <li><a class="pcard" href="#quizbowl"><span class="pc-img"><img src="photos/qb-asia-team.jpg" alt="" loading="lazy"></span><span class="lbl">C-01</span><b><img class="pc-icon px" src="icons/buzzer.svg" alt="" width="32" height="32">QuizBowl</b><span class="pc-line">Club Captain, A-Team STEM main and middle school coach.</span><span class="pc-stat">2nd in Asia · 2026</span></a></li>
+      <li><a class="pcard" href="#mun"><span class="pc-img"><img src="photos/mun-chair.jpg" alt="" loading="lazy"></span><span class="lbl">C-02</span><b><img class="pc-icon logo" src="logos/un.svg" alt="" width="32" height="32">Model UN</b><span class="pc-line">From the floor to the dais</span><span class="pc-stat">12 conference roles</span></a></li>
+      <li><a class="pcard" href="#track"><span class="pc-img" data-clip="track/jump.mp4"><img src="track/jump.jpg" alt="" loading="lazy"></span><span class="lbl">C-03</span><b><img class="pc-icon px" src="icons/hurdle.svg" alt="" width="32" height="32">Track &amp; field</b><span class="pc-line">Sprints, long jump and triple jump</span><span class="pc-stat">School triple-jump record</span></a></li>
+      <li><a class="pcard" href="#phoenix"><span class="pc-img" data-clip="phoenix/town.mp4"><img src="phoenix/town.jpg" alt="" loading="lazy"></span><span class="lbl">C-04</span><b><img class="pc-icon logo" src="logos/kis.png" alt="" width="32" height="32">Phoenix Ambassador</b><span class="pc-line">PhoenixTown, Homecoming, HS orientation</span><span class="pc-stat">80-person retreat</span></a></li>
+    </ul>
+  </section>
+
+  <section class="page" data-page="quizbowl" data-top="quizbowl set-d" data-code="C-01" data-name="QuizBowl">
   <article class="sheet qb" id="quizbowl">
     <div class="frame">
       <div class="sheet-head">
         <div>
-          <h2>QuizBowl <i>· NAQT</i></h2>
+          <span class="lbl">2020 – present</span><h2>QuizBowl <i>· NAQT</i></h2>
           <p class="tagline">Club Captain, A-Team STEM main and middle school coach.</p>
         </div>
         <span class="stamp">2nd in Asia · 2026</span>
@@ -1053,6 +1254,7 @@ body.erased details.w,body.erased .hello{display:none}
             <figure class="photo has"><img src="photos/qb-asia-team.jpg" alt="KIS QuizBowl team with medals and signs at the 2026 Asian Championship" loading="lazy"><figcaption>2nd in Asia · Singapore 2026</figcaption></figure>
             <figure class="photo has"><img src="photos/qb-asia-selfie.jpg" alt="Team selfie at the buzzer table between rounds" loading="lazy"><figcaption>Between rounds, Singapore</figcaption></figure>
           </div>
+          <img class="org solo" src="logos/naqt.png" alt="NAQT logo">
           <figure class="tossup">
             <span class="lbl">If I taught a course</span>
             <blockquote>"Take the Gamble: Making Educated Decisions with Incomplete Information." A course on how context clues can turn guesses into justified bets, from QuizBowl to medical diagnosis.</blockquote>
@@ -1061,30 +1263,27 @@ body.erased details.w,body.erased .hello{display:none}
         </div>
       </div>
       <div class="titleblock">
-        <div><span class="lbl">Sheet</span><div class="v">D-01</div></div>
+        <div><span class="lbl">Sheet</span><div class="v">C-01</div></div>
         <div><span class="lbl">Role</span><div class="v">Club Captain</div></div>
         <div><span class="lbl">Date</span><div class="v">2020 – present</div></div>
         <div><span class="lbl">Next</span><div class="v">HS Nationals</div></div>
       </div>
     </div>
   </article>
-
-  <section class="setcover" id="set-e">
-    <span class="letter">E</span>
-    <div><span class="lbl">Set E · 2023 – 2027</span><h2>Model United Nations</h2>
-      <div class="contents"><a href="#mun">Delegate → Secretariat</a></div></div>
   </section>
 
+  <section class="page" data-page="mun" data-top="mun set-e" data-code="C-02" data-name="Model UN">
   <article class="sheet mun" id="mun">
     <div class="frame">
       <div class="sheet-head">
         <div>
-          <h2>From the floor <i>to the dais</i></h2>
+          <span class="lbl">Model United Nations · 2023 – 2027</span><h2>From the floor <i>to the dais</i></h2>
           <p class="tagline">Club Officer, 2023 – present.</p>
         </div>
-        <span class="stamp">ASG · YaleMUN Korea</span>
+        <img class="org un" src="logos/un.svg" alt="United Nations emblem">
       </div>
       <div class="big"><div><b>12</b><span>conference roles</span></div><div><b>6</b><span>dais &amp; secretariat</span></div><div><b>3</b><span>delegate awards</span></div></div>
+      <div class="photos mun-ph"><figure class="photo has"><img src="photos/mun-chair.jpg" alt="Jayden chairing a committee with a gavel and laptop in front of him" width="1600" height="898" loading="lazy"><figcaption>On the dais</figcaption></figure><figure class="photo has"><img src="photos/mun-notes.jpg" alt="Jayden writing notes at a Model UN conference" width="585" height="388" loading="lazy"><figcaption>In committee</figcaption></figure></div>
       <ol class="placards" aria-label="MUN roles, newest first, 2027 to 2023">
       <li class="placard sec"><span class="yr">2027</span><b>Assistant Secretary-General</b><span class="conf">YaleMUN Korea</span></li>
       <li class="placard dais"><span class="yr">2026</span><b>Chair</b><span class="conf">SEOMUN XXIX · Crisis Committee</span></li>
@@ -1102,39 +1301,64 @@ body.erased details.w,body.erased .hello{display:none}
       <div class="legend-row"><span><s class="k del"></s>delegate</span><span><s class="k award"></s>award</span><span><s class="k dais"></s>chair / director / president</span><span><s class="k sec"></s>secretariat</span></div>
       <details class="w solo"><summary><h3>Read more</h3></summary><div class="w-body"><p class="say">I restructured club lessons by experience level for 35 members, built a peer-mentor system, held 1:1 conference prep sessions, and now oversee YMUNK committee flow.</p></div></details>
       <div class="titleblock">
-        <div><span class="lbl">Set</span><div class="v">E-01</div></div>
+        <div><span class="lbl">Set</span><div class="v">C-02</div></div>
         <div><span class="lbl">Role</span><div class="v">Club Officer</div></div>
         <div><span class="lbl">Date</span><div class="v">2023 – 2027</div></div>
         <div><span class="lbl">Next</span><div class="v">ASG, YaleMUN Korea</div></div>
       </div>
     </div>
   </article>
+  </section>
 
-  <section class="off" id="me" aria-labelledby="offh">
-    <span class="lbl">Not on the drawing board</span>
-    <h2 id="offh">Also me</h2>
-    <div class="stickies">
-      <div><span class="lbl">Track &amp; field</span><p>Competed in sprints, long jump and triple jump for 3 seasons; broke the school triple-jump record 3 times (11.25 m); placed 4th at 2026 KAIAC.</p></div>
-      <div><span class="lbl">Phoenix ambassador</span><p>Facilitated an 80-person, 3-day PhoenixTown retreat on social advocacy; planned Homecoming; led HS orientation; buddy to 3 new students and 11 freshmen.</p></div>
-      <div><span class="lbl">Writing</span><p>NYT Student Contests: Tiny Memoirs top 20%; My List and Local Lens Photo Essay top 25%.</p></div>
+  <section class="page" data-page="track" data-top="track" data-code="C-03" data-name="Track &amp; field">
+  <article class="sheet" id="track">
+    <div class="frame">
+      <div class="sheet-head"><div><h2>Track <i>&amp; field</i></h2></div><span class="stamp">4th · 2026 KAIAC</span></div>
+      <div class="cols">
+        <div class="text">
+          <div><h3>On the record</h3><div class="big"><div><b>11.25 m</b><span>triple jump</span></div><div><b>3×</b><span>school record broken</span></div><div><b>3</b><span>seasons</span></div></div></div>
+          <ul class="facts">
+            <li>Competed in sprints, long jump and triple jump for 3 seasons</li>
+            <li>Broke the school triple-jump record 3 times (11.25 m)</li>
+            <li>Placed 4th at 2026 KAIAC</li>
+          </ul>
+        </div>
+        <div class="side"><figure class="photo has vid"><video controls muted playsinline loop preload="metadata" poster="track/jump.jpg" src="track/jump.mp4"></video><figcaption>The record jump · 11.25 m</figcaption></figure></div>
+      </div>
+      <div class="titleblock two"><div><span class="lbl">Sheet</span><div class="v">C-03</div></div><div><span class="lbl">Role</span><div class="v">Sprints · long jump · triple jump</div></div></div>
     </div>
+  </article>
   </section>
-  <section class="refs" id="refs" aria-labelledby="refh">
-    <span class="lbl">References</span>
-    <h2 id="refh">Find me</h2>
-    <ul class="reflist">
-      <li><span class="n">R1</span><span class="k">Email</span><span class="val">jayden3bang@gmail.com</span></li>
-      <li><span class="n">R2</span><span class="k">BandAid</span><span class="val"><a href="https://www.instagram.com/bandaid_music/" target="_blank" rel="noopener">@bandaid_music</a></span></li>
-      <li><span class="n">R3</span><span class="k">Puzzly</span><span class="val"><a href="https://joinpuzzly.app" target="_blank" rel="noopener">joinpuzzly.app</a></span></li>
-      <li><span class="n">R4</span><span class="k">GitHub</span><span class="val"><a href="https://github.com/JaydenBang" target="_blank" rel="noopener">github.com/JaydenBang</a></span></li>
-      <li><span class="n">R5</span><span class="k">Radiomics paper</span><span class="val"><a href="#paper">Read it on this page ↑</a></span></li>
-      <li><span class="n">R6</span><span class="k">Memento demo</span><span class="val"><a href="#memento">Watch it on this page ↑</a></span></li>
-    </ul>
-    <div class="sign"><span class="hand">— J.B.</span></div>
+
+  <section class="page" data-page="phoenix" data-top="phoenix" data-code="C-04" data-name="Phoenix Ambassador">
+  <article class="sheet" id="phoenix">
+    <div class="frame">
+      <div class="sheet-head"><div><h2>Phoenix <i>Ambassador</i></h2></div><span class="stamp">PhoenixTown</span></div>
+      <div class="cols">
+        <div class="text">
+          <div><h3>On the record</h3><div class="big"><div><b>80</b><span>person retreat</span></div><div><b>3</b><span>days</span></div><div><b>11</b><span>freshmen</span></div></div></div>
+          <ul class="facts">
+            <li>Facilitated an 80-person, 3-day PhoenixTown retreat on social advocacy</li>
+            <li>Planned Homecoming</li>
+            <li>Led HS orientation</li>
+            <li>Buddy to 3 new students and 11 freshmen</li>
+          </ul>
+        </div>
+        <div class="side"><figure class="photo has vid tall"><video controls playsinline preload="metadata" poster="phoenix/town.jpg" src="phoenix/town.mp4"></video><figcaption>PhoenixTown · <a href="https://www.instagram.com/phoenix.ambassadors/" target="_blank" rel="noopener">@phoenix.ambassadors</a></figcaption></figure></div>
+      </div>
+      <div class="titleblock two"><div><span class="lbl">Sheet</span><div class="v">C-04</div></div><div><span class="lbl">Role</span><div class="v">Phoenix Ambassador</div></div></div>
+    </div>
+  </article>
   </section>
+
+  </main>
 </div>
 
-
+<nav class="pager" id="pager" aria-label="Pages" hidden>
+  <button type="button" class="rb" id="pgrPrev"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <a class="pgr-c" href="#cover"><span id="pgrName"></span><span class="pgr-n" id="pgrCount"></span></a>
+  <button type="button" class="rb" id="pgrNext"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
 <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound effects"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sndT">Sound on</span></button>
 <script>
 (function(){
@@ -1256,6 +1480,99 @@ body.erased details.w,body.erased .hello{display:none}
 
   (function(){var b=document.getElementById('buzzer');if(!b)return;var t=null;
     b.addEventListener('click',function(){b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');FX.buzz();clearTimeout(t);t=setTimeout(function(){b.classList.remove('hit');},900);});})();
+  /* ---- pages: one at a time, turned like paper. The address (#memento) picks the page. ---- */
+  (function(){var pages=[].slice.call(document.querySelectorAll('.page')),root=document.documentElement,strip=document.querySelector('.strip');
+    var pager=document.getElementById('pager'),prev=document.getElementById('pgrPrev'),next=document.getElementById('pgrNext'),nm=document.getElementById('pgrName'),ct=document.getElementById('pgrCount');
+    var cur=0,finish=null,still=window.matchMedia('(prefers-reduced-motion: reduce)'),lastY=0;
+    try{history.scrollRestoration='manual';}catch(e){}
+    function top(y){window.scrollTo({top:y,behavior:'instant'});}
+    function name(p){return p.dataset.name;}
+    function find(){var id=decodeURIComponent(location.hash.slice(1)),i,el;if(!id)return {i:0};
+      for(i=0;i<pages.length;i++)if(pages[i].dataset.top.split(' ').indexOf(id)>=0)return {i:i};
+      el=document.getElementById(id);var p=el&&el.closest('.page');return p?{i:pages.indexOf(p),el:el}:{i:0};}
+    function warm(i){var p=pages[i];if(p)p.querySelectorAll('img[loading=lazy]').forEach(function(m){m.loading='eager';});}
+    function paint(){var p=pages[cur],code=p.dataset.code,set=code.charAt(0);
+      pager.hidden=cur===0;nm.textContent=name(p);ct.textContent=(code.length>1?code+' · ':'')+cur+' / '+(pages.length-1);
+      document.querySelector('.pgr-c').setAttribute('aria-label',name(p)+', page '+cur+' of '+(pages.length-1)+'. Back to the cover');
+      prev.setAttribute('aria-label','Previous page: '+name(pages[Math.max(0,cur-1)]));next.setAttribute('aria-label','Next page: '+name(pages[(cur+1)%pages.length]));
+      var links=strip.querySelectorAll('nav a');links.forEach(function(a){var on=cur>0&&(a.textContent.charAt(0)===set&&a.textContent.charAt(1)===' ');if(on){a.setAttribute('aria-current','true');var n=a.parentNode;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-12;}else a.removeAttribute('aria-current');});
+      warm(cur+1);warm(cur-1);}
+    function show(to,el,quiet){if(finish)finish();
+      if(to===cur){if(el)el.scrollIntoView();else if(!quiet)window.scrollTo({top:0});return;}
+      var a=pages[cur],b=pages[to],fwd=to>cur,y=lastY;cur=to;
+      a.querySelectorAll('video').forEach(function(v){v.pause();});warm(to);
+      function land(){if(el)el.scrollIntoView({behavior:'instant'});if(!quiet){b.tabIndex=-1;b.focus({preventScroll:true});}}
+      a.classList.remove('on');b.classList.add('on');paint();
+      if(quiet||still.matches||!b.animate){top(0);land();return;}
+      root.style.setProperty('--strip',strip.offsetHeight+'px');
+      var turn=fwd?a:b;a.classList.add('leaf');turn.classList.add('leaf','turn');if(!fwd)a.classList.add('under');
+      var first=a.firstElementChild,mt=first.style.marginTop;first.style.setProperty('margin-top',(parseFloat(getComputedStyle(first).marginTop)||0)-y+'px');
+      top(0);FX.flip();
+      var flat={transform:'perspective(2200px) rotateY(0deg)','--shade':0},up={transform:'perspective(2200px) rotateY(-96deg)','--shade':1};
+      var an=turn.animate(fwd?[flat,up]:[up,flat],{duration:620,easing:fwd?'cubic-bezier(.45,.05,.55,.95)':'cubic-bezier(.3,.5,.3,1)',fill:'both'});
+      finish=function(){finish=null;an.onfinish=null;an.cancel();first.style.marginTop=mt;[a,b].forEach(function(p){p.classList.remove('leaf','turn','under');});top(0);land();};
+      an.onfinish=function(){if(finish)finish();};}
+    function go(i){i=(i+pages.length)%pages.length;location.hash=pages[i].dataset.page;}
+    window.addEventListener('scroll',function(){if(!finish)lastY=window.scrollY;},{passive:true});
+    window.addEventListener('hashchange',function(){var f=find();show(f.i,f.el);});
+    document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();var f=find();show(f.i,f.el);}});
+    prev.addEventListener('click',function(){go(cur-1);});next.addEventListener('click',function(){go(cur+1);});
+    function busy(t){return document.querySelector('.lbx,.pbig')||(t&&t.closest&&t.closest('input,textarea,video,iframe,[contenteditable],[role=tablist]'));}
+    document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||busy(e.target))return;
+      if(cur===0)return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);});
+    var t0=null;document.addEventListener('touchstart',function(e){t0=e.touches.length===1&&cur>0&&!busy(e.target)&&!e.target.closest('.viewer,.me-car,.strip,.pager')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
+    document.addEventListener('touchend',function(e){if(!t0)return;var dx=e.changedTouches[0].clientX-t0.x,dy=e.changedTouches[0].clientY-t0.y;t0=null;if(Math.abs(dx)>70&&Math.abs(dx)>2.5*Math.abs(dy))go(cur+(dx<0?1:-1));},{passive:true});
+    var f=find();if(f.i||f.el)show(f.i,f.el,true);else paint();})();
+
+  /* ---- words in the intro open a small set of photos ---- */
+  (function(){var H='At Hyomin Dementia Home',SETS={
+      neuro:[['photos/gsa-poster.jpg','Poster · GSA 2026'],['photos/gsa-booth.jpg','With Dr. Francis Collins · former NIH Director, led the Human Genome Project'],['photos/gsa-welcome.jpg','National Harbor, MD']],
+      build:[['puzzly-team.jpg','Michael and I, meeting another nonprofit founder'],['puzzly-board.jpg','My October board · 11 / 31 pieces'],['photos/sonus-ksef.jpg','2024 KSEF · Bronze']],
+      care:[['me/me-3.jpg',H],['me/me-4.jpg',H],['memento/hyomin.jpg?v=3','A resident tells me writing is hard and memories slip, so Memento lets them speak instead']]};
+    var ov=null,set,i,from;
+    function go(k){i=(k+set.length)%set.length;var m=ov.querySelector('img');m.src=set[i][0];m.alt=set[i][1];ov.querySelector('figcaption').textContent=set[i][1];ov.querySelector('.vcount').textContent=(i+1)+' / '+set.length;}
+    function close(){if(!ov)return;ov.remove();ov=null;document.documentElement.style.overflow='';FX.pop(false);if(from)from.focus({preventScroll:true});}
+    function ico(d){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';}
+    function open(a){from=a;set=SETS[a.dataset.set];ov=document.createElement('div');ov.className='lbx';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Photos: '+a.textContent);
+      ov.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><div class="lb-nav"><button type="button" class="rb" data-d="-1" aria-label="Previous photo">'+ico('M15 5l-7 7 7 7')+'</button><span class="vcount"></span><button type="button" class="rb" data-d="1" aria-label="Next photo">'+ico('M9 5l7 7-7 7')+'</button><button type="button" class="rb" data-x aria-label="Close">'+ico('M6 6l12 12M18 6L6 18')+'</button></div>';
+      ov.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b){go(i+ +b.dataset.d);FX.flip();}else if(!e.target.closest('.lb-nav')||e.target.closest('[data-x]'))close();});
+      document.body.appendChild(ov);document.documentElement.style.overflow='hidden';go(0);ov.querySelector('[data-d="1"]').focus();FX.pop(true);}
+    document.querySelectorAll('.who').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open(a);});
+      a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();open(a);}});});
+    document.addEventListener('keydown',function(e){if(!ov)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});})();
+
+  /* ---- cards that play: on hover with a mouse (with sound, if Sound is on and the visitor has clicked once: browsers
+     block sound before that), muted when scrolled into view on a phone ---- */
+  (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var mouse=window.matchMedia('(hover:hover)').matches;
+    function loud(){return mouse&&FX.on()&&(!navigator.userActivation||navigator.userActivation.hasBeenActive);}
+    document.querySelectorAll('.pc-img[data-clip],.pc-img[data-yt]').forEach(function(box){var el=null,t=0;
+      function play(){clearTimeout(t);t=setTimeout(function(){if(el)return;if(box.dataset.clip){el=document.createElement('video');el.muted=!loud();el.volume=.6;el.loop=true;el.playsInline=true;el.src=box.dataset.clip;box.appendChild(el);var v=el,p=v.play();if(p&&p.catch)p.catch(function(){if(v===el&&!v.muted){v.muted=true;v.play().catch(function(){});}});}
+        else{el=document.createElement('iframe');el.tabIndex=-1;el.title='BandAid: Claire de Lune';el.allow='autoplay; encrypted-media';el.referrerPolicy='strict-origin-when-cross-origin';el.src='https://www.youtube-nocookie.com/embed/'+box.dataset.yt+'?autoplay=1&mute='+(loud()?0:1)+'&controls=0&playsinline=1&loop=1&playlist='+box.dataset.yt;box.appendChild(el);}},150);}
+      function stop(){clearTimeout(t);if(el){if(el.pause)el.pause();el.remove();el=null;}}
+      window.addEventListener('hashchange',stop);document.addEventListener('visibilitychange',function(){if(document.hidden)stop();});
+      var card=box.closest('.pcard');
+      if(mouse){card.addEventListener('pointerenter',play);card.addEventListener('pointerleave',stop);card.addEventListener('focus',play);card.addEventListener('blur',stop);}
+      else if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.intersectionRatio>=.8)play();else stop();});},{threshold:[0,.8]}).observe(box);});})();
+
+  /* ---- the graph paper plots the cursor: nearby grid points darken, the nearest one gets its coordinates ---- */
+  (function(){var c=document.getElementById('plot'),x=c&&c.getContext('2d');if(!x)return;var G=20,R=150,w=0,h=0,raf=0,idle=0,on=false,a=0,px=0,py=0,tx=0,ty=0,still=window.matchMedia('(prefers-reduced-motion: reduce)');
+    function size(){var d=Math.min(window.devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);}
+    function draw(){raf=0;var k=still.matches?1:.22;px+=(tx-px)*k;py+=(ty-py)*k;a+=((on?1:0)-a)*(still.matches?1:on?.14:.3);
+      x.clearRect(0,0,w,h);if(a<.01&&!on){a=0;return;}
+      var sy=window.scrollY,i,j,gx,gy,d,f;
+      for(i=Math.ceil((px-R)/G);i*G<=px+R;i++)for(j=Math.ceil((py+sy-R)/G);j*G<=py+sy+R;j++){gx=i*G+.5;gy=j*G-sy+.5;d=Math.hypot(gx-px,gy-py);if(d>R)continue;f=1-d/R;f=f*f*(3-2*f);
+        x.globalAlpha=a*f*.75;x.fillStyle=(i%5===0&&j%5===0)?'#26292C':'#5C6166';x.beginPath();x.arc(gx,gy,.6+f*2.6,0,7);x.fill();}
+      var nx=Math.round(tx/G),ny=Math.round((ty+sy)/G);gx=nx*G+.5;gy=ny*G-sy+.5;
+      x.strokeStyle='#C3302A';x.lineWidth=1;x.globalAlpha=a*.45;x.setLineDash([4,4]);x.beginPath();x.moveTo(gx-R,gy);x.lineTo(gx+R,gy);x.moveTo(gx,gy-R);x.lineTo(gx,gy+R);x.stroke();x.setLineDash([]);
+      x.globalAlpha=a;x.lineWidth=2;x.beginPath();x.arc(gx,gy,6,0,7);x.stroke();
+      var s='('+nx+', '+ny+')',r=gx>w-110;x.font='26px "Nanum Pen Script","Comic Neue",cursive';x.textAlign=r?'right':'left';x.lineWidth=5;x.strokeStyle='#E9EFE6';x.lineJoin='round';var lx=gx+(r?-14:14),ly=gy<40?gy+28:gy-12;x.strokeText(s,lx,ly);x.fillStyle='#C3302A';x.fillText(s,lx,ly);
+      if(Math.abs(tx-px)+Math.abs(ty-py)>.3||Math.abs((on?1:0)-a)>.01)wake();}
+    function wake(){if(!raf)raf=requestAnimationFrame(draw);}
+    var THINGS='a,button,summary,input,video,iframe,h1.bangable,.sheet,.notebook,.tab,.pcard,.gsa,.addenda>div,.stickies>div,.me-car,.photo,.strip,.pager,.lbx,.pbig,#bang';
+    function at(e){if(e.target.closest&&e.target.closest(THINGS)){on=false;wake();return;}if(a<.05){px=e.clientX;py=e.clientY;}tx=e.clientX;ty=e.clientY;on=true;clearTimeout(idle);if(e.pointerType!=='mouse')idle=setTimeout(function(){on=false;wake();},1400);wake();}
+    window.addEventListener('pointermove',at,{passive:true});window.addEventListener('pointerdown',at,{passive:true});
+    document.documentElement.addEventListener('pointerleave',function(){on=false;wake();});
+    window.addEventListener('scroll',function(){if(a)wake();},{passive:true});window.addEventListener('resize',function(){size();wake();});size();})();
   var er=document.getElementById('eraser');if(er)
   er.addEventListener('click',function(){
     var on=document.body.classList.toggle('erased');
